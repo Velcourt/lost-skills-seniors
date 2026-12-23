@@ -1,0 +1,4 @@
+const V='lss-c5db8c96b0',F=["index.html", "app.js", "style.css", "skills.json", "icon.png", "manifest.webmanifest", "hero.jpg", "fonts/HomesteadSans-Bold.ttf", "fonts/HomesteadSans-Regular.ttf", "fonts/HomesteadSerif-Bold.ttf", "print/100-more-skills.pdf", "print/garden-calendar.pdf", "print/medicine-list.pdf", "print/power-outage-checklist.pdf", "print/where-things-are.pdf", "print/who-to-call.pdf"];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['./',...F])))});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('lss-')&&k!==V)await caches.delete(k);await clients.claim()})()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;u.search='';e.respondWith(caches.open(V).then(c=>c.match(u.href)).then(r=>r||fetch(e.request)))});
